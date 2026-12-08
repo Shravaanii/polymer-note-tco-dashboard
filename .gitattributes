@@ -1,0 +1,12 @@
+# Treat binary files as binary
+*.pbix binary
+*.png binary
+*.gif binary
+*.mp4 binary
+*.pdf binary
+
+# Keep line endings consistent
+*.csv text eol=lf
+*.md text eol=lf
+*.dax text eol=lf
+*.pq text eol=lf
