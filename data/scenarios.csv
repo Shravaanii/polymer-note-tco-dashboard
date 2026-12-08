@@ -1,0 +1,4 @@
+Scenario,Premium,Lifespan,Order
+Pessimistic,60,1.5,1
+Base,45,2.75,2
+Optimistic,30,4.0,3

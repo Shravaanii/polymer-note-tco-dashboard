@@ -1,0 +1,17 @@
+fiscal_year,category,denomination,value_rs_crore,is_pilot_denomination,units,source,active_circulation,DenomSortOrder,Denomination Display
+2024-25,Notes,2 and 5,4239,No,value in rupees crore,RBI via Dataful dataset 142,Yes,1,₹2 and ₹5
+2024-25,Notes,10,25359,Yes,value in rupees crore,RBI via Dataful dataset 142,Yes,2,₹10
+2024-25,Notes,20,27680,Yes,value in rupees crore,RBI via Dataful dataset 142,Yes,3,₹20
+2024-25,Notes,50,49480,No,value in rupees crore,RBI via Dataful dataset 142,Yes,4,₹50
+2024-25,Notes,100,227891,No,value in rupees crore,RBI via Dataful dataset 142,Yes,5,₹100
+2024-25,Notes,200,173509,No,value in rupees crore,RBI via Dataful dataset 142,Yes,6,₹200
+2024-25,Notes,500,3172287,No,value in rupees crore,RBI via Dataful dataset 142,Yes,7,₹500
+2025-26,Notes,2 and 5,4232,No,value in rupees crore,"RBI via Dataful dataset 142, free preview",Yes,1,₹2 and ₹5
+2025-26,Notes,10,27565,Yes,value in rupees crore,"RBI via Dataful dataset 142, free preview",Yes,2,₹10
+2025-26,Notes,20,28105,Yes,value in rupees crore,"RBI via Dataful dataset 142, free preview",Yes,3,₹20
+2025-26,Notes,50,54120,No,value in rupees crore,"RBI via Dataful dataset 142, free preview",Yes,4,₹50
+2025-26,Notes,100,268573,No,value in rupees crore,"RBI via Dataful dataset 142, free preview",Yes,5,₹100
+2025-26,Notes,200,208491,No,value in rupees crore,"RBI via Dataful dataset 142, free preview",Yes,6,₹200
+2025-26,Notes,500,3527408,No,value in rupees crore,"RBI via Dataful dataset 142, free preview",Yes,7,₹500
+2025-26,Coins,Small coins,739,No,value in rupees crore,"RBI via Dataful dataset 142, free preview",Yes,99,₹Small coins
+2025-26,Coins,1,5499,No,value in rupees crore,"RBI via Dataful dataset 142, free preview",Yes,99,₹1

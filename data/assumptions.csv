@@ -1,0 +1,16 @@
+parameter,value,status,unit,source
+Paper note lifespan (base),12.0,ASSUMPTION,months,Industry estimate; no single official RBI per-denomination figure is public
+Lifespan multiplier - base case,2.75,ASSUMPTION,x (midpoint of 1.5x-4x),"CCL Secure manufacturer claim, midpoint used as base case"
+Lifespan multiplier - optimistic,4.0,ASSUMPTION (scenario),x,"CCL Secure manufacturer claim, high end"
+Lifespan multiplier - pessimistic,1.5,ASSUMPTION (scenario),x,"CCL Secure manufacturer claim, low end"
+Cost premium - base case,0.45,ASSUMPTION,fraction (midpoint of 30%-60%),"RBI-linked reporting (Drishti IAS / Akka IAS, July 2026)"
+Cost premium - optimistic,0.3,VERIFIED (range low),fraction,"RBI-linked reporting, July 2026"
+Cost premium - pessimistic,0.6,VERIFIED (range high),fraction,"RBI-linked reporting, July 2026"
+Paper unit cost (normalized),1.0,ASSUMPTION,index (no absolute Rs figure public),Deliberate normalization to avoid false-precision absolute cost
+Time horizon,10.0,VERIFIED (model choice),years,Project methodology - fixed analysis window
+"Rs 10 value in circulation, FY2024-25",25359.0,VERIFIED,Rs crore,RBI via Dataful dataset 142
+"Rs 10 value in circulation, FY2025-26",27565.0,VERIFIED,Rs crore,"RBI via Dataful dataset 142, free preview"
+"Rs 20 value in circulation, FY2024-25",27680.0,VERIFIED,Rs crore,RBI via Dataful dataset 142
+"Rs 20 value in circulation, FY2025-26",28105.0,VERIFIED,Rs crore,"RBI via Dataful dataset 142, free preview"
+"Soiled note replacement cost, FY2025",6373.0,VERIFIED,"Rs crore, system-wide","RBI Annual Report via Outlook Money, July 2026"
+BRBNMPL 2026 EOI indicative quantity,68000.0,VERIFIED,"reams (34,000 each for Rs10 & Rs20)","BRBNMPL Global EOI, July 17 2026"

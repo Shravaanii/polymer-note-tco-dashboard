@@ -1,0 +1,261 @@
+// Paper to Polymer: RBI Rs 10 / Rs 20 Note Pilot: DAX exported from the Power BI report
+// Each block: table that holds it, then the definition.
+
+// ---------- Calculated tables ----------
+CostPremium% =
+GENERATESERIES(0, 100, 5)
+
+LifespanMultiplier =
+GENERATESERIES(1, 4, 0.25)
+
+// ---------- Calculated columns ----------
+// table: Circulation
+Circulation[Role] =
+IF(Circulation[is_pilot_denomination]="Yes", "PILOT", "context")
+
+// table: Circulation
+Circulation[Denomination Display 2] =
+SWITCH(
+    TRIM(Circulation[denomination]),
+    "2 and 5", "₹2 and ₹5",
+    "10", "₹10",
+    "20", "₹20",
+    "50", "₹50",
+    "100", "₹100",
+    "200", "₹200",
+    "500", "₹500",
+    Circulation[denomination]
+)
+
+// ---------- Measures ----------
+// table: ReplacementCosts
+Replacement Cost Display =
+"₹" &
+FORMAT(
+    CALCULATE(
+        SUM(ReplacementCosts[total_replacement_cost_rs_crore]),
+        ReplacementCosts[fiscal_year] = "2024-25"
+    ),
+    "#,##0"
+) & " cr"
+
+// table: ReplacementCosts
+Repl YoY Text =
+VAR Cur =
+    CALCULATE(
+        SUM(ReplacementCosts[total_replacement_cost_rs_crore]),
+        ReplacementCosts[fiscal_year] = "2024-25"
+    )
+VAR Prev =
+    CALCULATE(
+        SUM(ReplacementCosts[total_replacement_cost_rs_crore]),
+        ReplacementCosts[fiscal_year] = "2023-24"
+    )
+RETURN
+    "▲ " & FORMAT(DIVIDE(Cur - Prev, Prev), "0.0%")
+
+// table: LifespanScenarios
+Fixed Paper TCO 45pct =
+DIVIDE(120,12)*1
+
+// table: LifespanScenarios
+Fixed Polymer TCO 45pct =
+VAR L = SELECTEDVALUE(LifespanScenarios[Multiplier])
+VAR PolyUnitCost = 1*(1+0.45)
+RETURN DIVIDE(120,12*L)*PolyUnitCost
+
+// table: LifespanScenarios
+Fixed Savings at 45pct =
+VAR L = SELECTEDVALUE(LifespanScenarios[Multiplier])
+VAR PaperTCO = DIVIDE(120,12)*1
+VAR PolyUnitCost = 1*(1+0.45)
+VAR PolyLifespanMonths = 12*L
+VAR PolyTCO = DIVIDE(120,PolyLifespanMonths)*PolyUnitCost
+RETURN DIVIDE(PaperTCO-PolyTCO,PaperTCO)
+
+// table: Circulation
+Paper TCO =
+DIVIDE(120, 12) * 1
+
+// table: Circulation
+Polymer Unit Cost =
+1 * (1 + [Active Premium] / 100)
+
+// table: Circulation
+Polymer Lifespan Months =
+12 * [Active Lifespan]
+
+// table: Circulation
+Polymer TCO =
+DIVIDE(120, [Polymer Lifespan Months]) * [Polymer Unit Cost]
+
+// table: Circulation
+Savings % =
+DIVIDE([Paper TCO]-[Polymer TCO], [Paper TCO])
+
+// table: Circulation
+Polymer Wins? =
+IF([Polymer TCO] < [Paper TCO], "Polymer cheaper", "Paper cheaper")
+
+// table: Circulation
+₹10 Circulation FY25-26 =
+CALCULATE(
+    SUM(Circulation[value_rs_crore]),
+    Circulation[denomination] = "10",
+    Circulation[fiscal_year] = "2025-26"
+)
+
+// table: Circulation
+Rs10 Value FY2024-25 =
+CALCULATE(SUM(Circulation[value_rs_crore]), Circulation[denomination]="10 Rupee", Circulation[fiscal_year]="2024-25")
+
+// table: Circulation
+Rs10 YoY Growth % =
+DIVIDE([₹10 Circulation FY25-26]-[Rs10 Value FY2024-25], [Rs10 Value FY2024-25])
+
+// table: Circulation
+Rs20 Value FY2025-26 =
+CALCULATE(SUM(Circulation[value_rs_crore]), Circulation[denomination]="20", Circulation[fiscal_year]="2025-26")
+
+// table: Circulation
+Rs20 Value FY2024-25 =
+CALCULATE(SUM(Circulation[value_rs_crore]), Circulation[denomination]="20 Rupee", Circulation[fiscal_year]="2024-25")
+
+// table: Circulation
+Rs20 YoY Growth % =
+DIVIDE([Rs20 Value FY2025-26]-[Rs20 Value FY2024-25], [Rs20 Value FY2024-25])
+
+// table: Circulation
+Denomination YoY % =
+VAR ThisDenom =
+    SELECTEDVALUE(Circulation[denomination])
+VAR V25 =
+    CALCULATE(
+        SUM(Circulation[value_rs_crore]),
+        Circulation[fiscal_year] = "2025-26",
+        Circulation[denomination] = ThisDenom
+    )
+VAR V24 =
+    CALCULATE(
+        SUM(Circulation[value_rs_crore]),
+        Circulation[fiscal_year] = "2024-25",
+        Circulation[denomination] = ThisDenom
+    )
+RETURN
+    DIVIDE(V25 - V24, V24)
+
+// table: Circulation
+CostPremium Low 30pct Savings =
+VAR PaperTCO = DIVIDE(120,12)*1
+VAR PolyUnitCost = 1*(1+0.30)
+VAR PolyTCO = DIVIDE(120,12*2.75)*PolyUnitCost
+RETURN DIVIDE(PaperTCO-PolyTCO,PaperTCO)
+
+// table: Circulation
+CostPremium High 60pct Savings =
+VAR PaperTCO = DIVIDE(120,12)*1
+VAR PolyUnitCost = 1*(1+0.60)
+VAR PolyTCO = DIVIDE(120,12*2.75)*PolyUnitCost
+RETURN DIVIDE(PaperTCO-PolyTCO,PaperTCO)
+
+// table: Circulation
+CostPremium Swing =
+[CostPremium Low 30pct Savings] - [CostPremium High 60pct Savings]
+
+// table: Circulation
+Durability Low 1_5x Savings =
+VAR PaperTCO = DIVIDE(120,12)*1
+VAR PolyUnitCost = 1*(1+0.45)
+VAR PolyTCO = DIVIDE(120,12*1.5)*PolyUnitCost
+RETURN DIVIDE(PaperTCO-PolyTCO,PaperTCO)
+
+// table: Circulation
+Durability High 4x Savings =
+VAR PaperTCO = DIVIDE(120,12)*1
+VAR PolyUnitCost = 1*(1+0.45)
+VAR PolyTCO = DIVIDE(120,12*4)*PolyUnitCost
+RETURN DIVIDE(PaperTCO-PolyTCO,PaperTCO)
+
+// table: Circulation
+Durability Swing =
+[Durability High 4x Savings] - [Durability Low 1_5x Savings]
+
+// table: Circulation
+Rs10 Display =
+"₹" & FORMAT([₹10 Circulation FY25-26], "#,##0") & " cr"
+
+// table: Circulation
+Rs20 Display =
+"₹" & FORMAT([Rs20 Value FY2025-26], "#,##0") & UNICHAR(32) & "cr"
+
+// table: Circulation
+Role Color =
+IF(
+    SELECTEDVALUE(Circulation[Role]) = "PILOT",
+    "#D4AF37",
+    "#232B3D"
+)
+
+// table: Circulation
+Active Premium =
+IF(
+    HASONEVALUE(Scenarios[Scenario]),
+    MAX(Scenarios[Premium]),
+    'CostPremium%'[CostPremium% Value]
+)
+
+// table: Circulation
+Active Lifespan =
+IF(
+    HASONEVALUE(Scenarios[Scenario]),
+    MAX(Scenarios[Lifespan]),
+    'LifespanMultiplier'[LifespanMultiplier Value]
+)
+
+// table: Circulation
+YoY Change Bars =
+[Denomination YoY %]
+
+// table: Circulation
+Hero Caption =
+FORMAT([Active Premium], "0")
+& "% premium · "
+& FORMAT([Active Lifespan], "0.00")
+& "x durability"
+
+// table: CostPremium%
+CostPremium% Value =
+SELECTEDVALUE('CostPremium%'[CostPremium%], 45)
+
+// table: LifespanMultiplier
+LifespanMultiplier Value =
+SELECTEDVALUE('LifespanMultiplier'[LifespanMultiplier], 2.75)
+
+// table: SensitivityFactors
+Swing % =
+SWITCH(
+    SELECTEDVALUE(SensitivityFactors[Factor]),
+    "Durability multiplier", [Durability Swing],
+    "Cost premium", [CostPremium Swing]
+)
+
+// table: Assumptions
+Savings Display =
+DIVIDE(SUM(SensitivityGrid[savings_pct]), 100)
+
+// table: Assumptions
+Role Font Color =
+IF(
+    SELECTEDVALUE(Circulation[Role]) = "PILOT",
+    "#0B0F1A",
+    "#8B94A8"
+)
+
+// table: Scenarios
+Scenario Name =
+IF(
+    HASONEVALUE(Scenarios[Scenario]),
+    SELECTEDVALUE(Scenarios[Scenario]) & " case",
+    "Manual setting"
+)
+
